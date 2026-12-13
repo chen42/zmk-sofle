@@ -52,6 +52,14 @@
             #sensor-binding-cells = <0>;
             tap-ms = <0>;
         };
+
+        sp_alt: sp_alt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <400>;
+            bindings = <&kp>, <&kp>;
+        };
     };
 
     combos {
@@ -60,6 +68,104 @@
         softoff {
             bindings = <&soft_off>;
             key-positions = <14 28 40>;
+        };
+
+        combo_esc {
+            bindings = <&kp ESC>;
+            key-positions = <0 1>;  // GRAVE + 1
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_del {
+            bindings = <&kp DELETE>;
+            key-positions = <11 12>;  // 0 + BACKSPACE
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_lbrc {
+            bindings = <&kp LBRC>;
+            key-positions = <20 21>;  // Y + U
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_rbrc {
+            bindings = <&kp RBRC>;
+            key-positions = <21 22>;  // U + I
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_lpar {
+            bindings = <&kp LPAR>;
+            key-positions = <33 34>;  // H + J
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_rpar {
+            bindings = <&kp RPAR>;
+            key-positions = <34 35>;  // J + K
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_lbkt {
+            bindings = <&kp LBKT>;
+            key-positions = <46 47>;  // N + M
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_rbkt {
+            bindings = <&kp RBKT>;
+            key-positions = <47 48>;  // M + ,
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_equal {
+            bindings = <&kp EQUAL>;
+            key-positions = <16 17>;  // E + R
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_minus {
+            bindings = <&kp MINUS>;
+            key-positions = <29 30>;  // D + F
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_under {
+            bindings = <&kp UNDER>;
+            key-positions = <42 43>;  // C + V
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_pipe {
+            bindings = <&kp PIPE>;
+            key-positions = <22 23>;  // I + O
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_plus {
+            bindings = <&kp PLUS>;
+            key-positions = <35 36>;  // K + L
+            layers = <0>;
+            timeout-ms = <40>;
+        };
+
+        combo_bslh {
+            bindings = <&kp BSLH>;
+            key-positions = <49 50>;  // . + /
+            layers = <0>;
+            timeout-ms = <40>;
         };
     };
 
@@ -85,11 +191,11 @@
 
         layer0 {
             bindings = <
-&kp ESC     &kp N1     &kp N2     &kp N3     &kp N4     &kp N5       &kp UP_ARROW     &kp N6     &kp N7     &kp N8     &kp N9   &kp N0    &kp BACKSPACE
-&kp TAB     &kp Q      &kp W      &kp E      &kp R      &kp T        &kp DOWN_ARROW   &kp Y      &kp U      &kp I      &kp O    &kp P     &kp APOS
-&kp LSHFT   &kp A      &kp S      &kp D      &kp F      &kp G        &kp LEFT_ARROW   &kp H      &kp J      &kp K      &kp L    &kp SEMI  &kp ENTER
-&kp LCTRL   &kp Z      &kp X      &kp C      &kp V      &kp B        &kp RIGHT_ARROW  &kp N      &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-&kp C_MUTE  &kp SLCK   &kp GRAVE  &kp LALT   &kp SPACE  &mo 1        &kp ENTER        &mo 1      &kp SPACE  &kp RALT   &mo 2    &mo 3
+&kp GRAVE   &kp N1     &kp N2     &kp N3     &kp N4              &kp N5       &mmv MOVE_UP     &kp N6     &kp N7              &kp N8     &kp N9   &kp N0    &kp BACKSPACE
+&kp TAB     &kp Q      &kp W      &kp E      &kp R               &kp T        &mmv MOVE_DOWN   &kp Y      &kp U               &kp I      &kp O    &kp P     &kp APOS
+&kp LSHFT   &kp A      &kp S      &kp D      &kp F               &kp G        &mmv MOVE_LEFT   &kp H      &kp J               &kp K      &kp L    &kp SEMI  &kp ENTER
+&kp LCTRL   &kp Z      &kp X      &kp C      &kp V               &kp B        &mmv MOVE_RIGHT  &kp N      &kp M               &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+&kp C_MUTE  &none      &none      &none      &sp_alt LALT SPACE  &mo 1        &mkp LCLK        &kp SLCK   &sp_alt RALT SPACE  &none      &none    &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -98,54 +204,15 @@
 
         layer_1 {
             bindings = <
-&kp TILDE        &none   &none   &none         &none     &none        &mmv MOVE_UP     &none     &none      &none      &none   &none        &kp DELETE
-&none            &none   &none   &kp KP_EQUAL  &kp LBKT  &kp RBKT     &mmv MOVE_DOWN   &kp LBRC  &kp RBRC   &kp PIPE   &none   &kp KP_PLUS  &none
-&none            &none   &none   &kp KP_MINUS  &none     &none        &mmv MOVE_LEFT   &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &none     &none
-&none            &none   &none   &kp UNDER     &none     &kp HASH     &mmv MOVE_RIGHT  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END &kp BSLH     &none
-&rgb_ug RGB_TOG  &trans  &trans  &trans        &trans    &trans       &mkp LCLK        &trans    &trans     &trans     &trans  &trans
+&kp F1           &kp F2        &kp F3          &kp F4        &kp F5        &kp F6          &kp UP_ARROW     &kp F7    &kp F8     &kp F9     &kp F10  &kp F11  &kp F12
+&none            &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp DOWN_ARROW   &none     &none      &none      &none    &none    &kp DELETE
+&none            &bt BT_CLR    &bt BT_CLR_ALL  &none         &none         &none           &kp LEFT_ARROW   &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &none  &none
+&none            &out OUT_USB  &out OUT_BLE    &sys_reset    &none         &none           &kp RIGHT_ARROW  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END  &none    &none
+&rgb_ug RGB_TOG  &trans        &trans          &trans        &trans        &trans          &kp ENTER        &trans    &trans     &trans     &trans   &trans
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
             display-name = "LAYER1";
-        };
-
-        layer_2 {
-            bindings = <
-&kp TILDE  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &mmv MOVE_UP     &none         &none       &none       &none       &none       &none
-&trans     &bt BT_CLR    &bt BT_CLR_ALL  &trans        &trans        &trans          &mmv MOVE_DOWN   &kp KP_MINUS  &kp KP_N7   &kp KP_N8   &kp KP_N9   &kp KP_PLUS &none
-&trans     &out OUT_USB  &out OUT_BLE    &trans        &trans        &trans          &mmv MOVE_LEFT   &none         &kp KP_N4   &kp KP_N5   &kp KP_N6   &kp COMMA   &none
-&trans     &sys_reset    &trans          &trans        &trans        &trans          &mmv MOVE_RIGHT  &kp KP_N0     &kp KP_N1   &kp KP_N2   &kp KP_N3   &kp KP_DOT  &none
-&trans     &trans        &trans          &trans        &trans        &trans          &mkp LCLK        &trans        &trans      &trans      &trans      &trans
-            >;
-
-            display-name = "LAYER2";
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-        };
-
-        layer_3 {
-            bindings = <
-&kp F1    &kp F2  &kp F3  &kp F4  &kp F5  &kp F6    &trans    &kp F7        &kp F8        &kp F9      &kp F10  &kp F11  &kp F12
-&trans    &trans  &trans  &trans  &trans  &trans    &trans    &trans        &trans        &trans      &trans   &trans   &trans
-&trans    &trans  &trans  &trans  &trans  &trans    &trans    &kp C_PREV    &kp C_PP      &kp C_NEXT  &trans   &trans   &trans
-&trans    &trans  &trans  &trans  &trans  &trans    &trans    &kp C_BRI_DN  &kp C_BRI_UP  &trans      &trans   &trans   &trans
-&trans    &trans  &trans  &trans  &trans  &trans    &trans    &trans        &trans        &trans      &trans   &trans
-            >;
-
-            display-name = "LAYER3";
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-        };
-
-        layer_4 {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-            >;
-
-            display-name = "LAYER4";
-            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
     };
 };
