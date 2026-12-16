@@ -13,10 +13,16 @@ middle has a 5-way joystick. Keymap source: [`config/eyelash_sofle.keymap`](conf
 
 ## Bluetooth
 
-All Bluetooth keys are on layer 1: hold **L1** (inner left thumb key), then press a key on the left half.
+All Bluetooth keys are on layer 1: hold **L1** (inner right thumb key), then press a key on the left half.
 
-Each profile holds one paired device (computer, tablet, phone), so up to five devices can
-be paired and switched between with L1 + Q–T. When USB is plugged in, keystrokes go over
+- **BTClr** (`LShift`): clear the pairing on the currently selected Bluetooth profile.
+- **BTAll** (`g`): clear the pairings on all Bluetooth profiles.
+- **USB** (`z`): send keystrokes over USB.
+- **BLE** (`x`): send keystrokes over Bluetooth (useful while charging over USB).
+- **Reset** (`c`): restart the keyboard (`&sys_reset`); does not erase pairings or enter bootloader mode.
+
+Each profile holds one paired device (computer, tablet, phone), so up to four devices can
+be paired and switched between with L1 + A–F. When USB is plugged in, keystrokes go over
 USB by default; use L1 + X to switch to Bluetooth while charging.
 
 The left half connects to the host; the right half connects through the left, so both
@@ -25,7 +31,7 @@ halves need to be switched on.
 ### Pairing a new device
 
 1. Unplug USB or press **L1 + X**.
-2. Press **L1 + Q–T** to pick an unused profile (or **L1 + A** to clear the current one).
+2. Press **L1 + A–F** to pick an unused profile (or **L1 + LShift** to clear the current one).
 3. Pair from the device. On Linux:
 
    ```
@@ -38,9 +44,9 @@ halves need to be switched on.
 
 ### Fixing a pairing that will not connect
 
-After a settings reset or **L1 + A/S**, the keyboard forgets its pairing but the device still
+After a settings reset or **L1 + LShift / G**, the keyboard forgets its pairing but the device still
 remembers the old one, and they will not reconnect. Remove "Eyelash Sofle" from the device's
-Bluetooth list (`bluetoothctl remove <address>` on Linux), clear the profile with **L1 + A**,
+Bluetooth list (`bluetoothctl remove <address>` on Linux), clear the profile with **L1 + LShift**,
 then pair again.
 
 ## Display
